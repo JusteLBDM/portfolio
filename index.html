@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juste | Data & AI Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#0b1020;color:#f1f5f9}
+header{position:fixed;top:0;width:100%;padding:20px 8%;display:flex;justify-content:space-between;background:#0b1020eF;z-index:10}
+.logo{font-size:24px;font-weight:bold;color:#60a5fa}
+nav a{color:white;text-decoration:none;margin-left:22px}
+section{padding:110px 10%;min-height:80vh}
+.hero{display:flex;flex-direction:column;justify-content:center;min-height:100vh}
+h1{font-size:clamp(38px,7vw,70px);margin:20px 0}
+h1 span{color:#60a5fa}
+p{color:#aab5ca;line-height:1.8;max-width:700px}
+.btn{display:inline-block;margin-top:25px;padding:13px 25px;background:#2563eb;color:white;text-decoration:none;border-radius:8px}
+h2{font-size:35px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#151e33;padding:25px;border-radius:14px;border:1px solid #263653;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:#60a5fa}
+.card h3{margin-bottom:12px;color:#60a5fa}
+.tag{display:inline-block;background:#1e3a5f;padding:8px 13px;border-radius:20px;margin:5px;font-size:14px}
+.reveal{opacity:0;transform:translateY(30px);transition:all .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+footer{text-align:center;padding:30px;color:#94a3b8}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Juste.dev</div>
+<nav>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<p>HELLO, WORLD! I'M</p>
+<h1>Juste <span>Loubadoum</span></h1>
+<h2>I'm into <span id="typing">Data Science</span></h2>
+<p>Engineering student passionate about Data Science, Artificial Intelligence and Software Development. I build solutions through code and data.</p>
+<a class="btn" href="#projects">Explore my work ↓</a>
+</section>
+
+<section id="about" class="reveal">
+<h2>About Me</h2>
+<p>I'm an engineering student in Data Science and Big Data at ENSA Kenitra, Morocco. I enjoy solving problems, building applications and exploring the power of artificial intelligence.</p>
+</section>
+
+<section id="skills" class="reveal">
+<h2>Technical Skills</h2>
+<div class="grid">
+<div class="card"><h3>Programming</h3>Python · Java · C · C++ · R</div>
+<div class="card"><h3>Data Science & AI</h3>NumPy · Pandas · Machine Learning · Deep Learning</div>
+<div class="card"><h3>Web Development</h3>HTML · CSS · JavaScript · PHP</div>
+<div class="card"><h3>Databases</h3>SQL · Oracle · MySQL</div>
+<div class="card"><h3>Tools & Systems</h3>Linux · Git · GitHub</div>
+</div>
+</section>
+
+<section id="projects" class="reveal">
+<h2>Featured Projects</h2>
+<div class="grid">
+<div class="card"><h3>ADAS – Pedestrian Orientation</h3><p>Computer vision project using YOLOv8 and deep learning for pedestrian detection and orientation classification.</p></div>
+<div class="card"><h3>Data Analysis</h3><p>Data exploration, processing and visualization using Python, Pandas and NumPy.</p></div>
+<div class="card"><h3>Web Applications</h3><p>Development of dynamic web applications using PHP, Python and databases.</p></div>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<h2>Let's Connect</h2>
+<p>Interested in collaboration, internships or exciting projects? Feel free to contact me.</p>
+<a class="btn" href="mailto:loubadoumdjimrabejuste@gmail.com">Contact Me</a>
+<a class="btn" href="https://github.com/dashboard">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/loubadoum-djimrabe-juste-204132294/">LinkedIn</a>
+</section>
+
+<footer>© 2026 Juste Loubadoum · Built with passion.</footer>
+
+<script>
+const words=["Data Science","Artificial Intelligence","Machine Learning","Software Development"];
+let i=0,j=0,deleting=false;
+function type(){
+ const el=document.getElementById("typing");
+ el.textContent=words[i].substring(0,j);
+ if(!deleting){j++;if(j>words[i].length){deleting=true;setTimeout(type,1000);return}}
+ else{j--;if(j===0){deleting=false;i=(i+1)%words.length}}
+ setTimeout(type,deleting?50:100);
+}
+type();
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")});
+});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
