@@ -4,99 +4,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Juste | Data & AI Portfolio</title>
+<title>Juste Loubadoum | AI & Data Engineer</title>
+<meta name="description" content="Portfolio of Juste Loubadoum, engineering student in Data Science, AI and Software Development.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#0b1020;color:#f1f5f9}
-header{position:fixed;top:0;width:100%;padding:20px 8%;display:flex;justify-content:space-between;background:#0b1020eF;z-index:10}
-.logo{font-size:24px;font-weight:bold;color:#60a5fa}
-nav a{color:white;text-decoration:none;margin-left:22px}
-section{padding:110px 10%;min-height:80vh}
-.hero{display:flex;flex-direction:column;justify-content:center;min-height:100vh}
-h1{font-size:clamp(38px,7vw,70px);margin:20px 0}
-h1 span{color:#60a5fa}
-p{color:#aab5ca;line-height:1.8;max-width:700px}
-.btn{display:inline-block;margin-top:25px;padding:13px 25px;background:#2563eb;color:white;text-decoration:none;border-radius:8px}
-h2{font-size:35px;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#151e33;padding:25px;border-radius:14px;border:1px solid #263653;transition:.3s}
-.card:hover{transform:translateY(-8px);border-color:#60a5fa}
-.card h3{margin-bottom:12px;color:#60a5fa}
-.tag{display:inline-block;background:#1e3a5f;padding:8px 13px;border-radius:20px;margin:5px;font-size:14px}
-.reveal{opacity:0;transform:translateY(30px);transition:all .8s}
-.reveal.show{opacity:1;transform:translateY(0)}
-footer{text-align:center;padding:30px;color:#94a3b8}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080b14;--panel:#101625;--text:#f4f7ff;--muted:#9aa8bf;--blue:#65a8ff;--cyan:#54e1d1;--line:#202b40}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;z-index:20;top:0;width:100%;padding:20px 9%;display:flex;justify-content:space-between;align-items:center;background:#080b14dd;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff0d}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:23px}
+.logo span{color:var(--blue)}
+.links{display:flex;gap:28px;align-items:center}
+.links a{font-size:14px;color:var(--muted);transition:.3s}
+.links a:hover{color:var(--blue)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:100vh;padding:150px 10% 90px;display:flex;align-items:center;position:relative;overflow:hidden}
+.glow{position:absolute;width:450px;height:450px;background:#2563eb22;filter:blur(100px);border-radius:50%;right:5%;top:20%;pointer-events:none}
+.hero-content{position:relative;max-width:850px}
+.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:700}
+h1{font-family:'Space Grotesk';font-size:clamp(45px,8vw,88px);line-height:1.08;margin:25px 0}
+h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));background-clip:text;color:transparent}
+.role{font-size:clamp(19px,3vw,28px);color:var(--muted);margin-bottom:20px}
+#typing{color:var(--cyan)}
+.description{max-width:650px;line-height:1.9;color:var(--muted);font-size:16px}
+.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:35px}
+.btn{padding:13px 22px;border-radius:7px;border:1px solid var(--line);font-weight:600;font-size:14px;transition:.3s}
+.btn.primary{background:var(--blue);color:#07101f;border-color:var(--blue)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #65a8ff22}
+section{padding:100px 10%}
+.section-tag{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:bold}
+h2{font-family:'Space Grotesk';font-size:clamp(30px,5vw,45px);margin:15px 0 35px}
+.about-text{max-width:800px;color:var(--muted);line-height:1.9;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:25px;transition:.35s}
+.card:hover{transform:translateY(-7px);border-color:#65a8ff88;box-shadow:0 15px 35px #0005}
+.card h3{font-family:'Space Grotesk';margin-bottom:13px;font-size:19px}
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.icon{font-size:27px;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.tag{font-size:12px;color:var(--cyan);background:#54e1d112;border:1px solid #54e1d125;padding:7px 11px;border-radius:5px}
+.project{display:flex;flex-direction:column;min-height:260px}
+.project .tags{margin-top:auto;padding-top:18px}
+.project a{color:var(--blue);font-size:13px;margin-top:20px}
+.contact{background:linear-gradient(130deg,#101d35,#101625);border:1px solid var(--line);border-radius:18px;padding:45px}
+.contact p{color:var(--muted);line-height:1.8;max-width:600px}
+footer{padding:35px 10%;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:700px){
+ nav{padding:17px 6%}
+ .menu{display:block}
+ .links{display:none;position:absolute;top:65px;left:0;width:100%;padding:25px;background:var(--panel);flex-direction:column;gap:22px}
+ .links.open{display:flex}
+ .hero{padding:130px 7% 80px}
+ section{padding:75px 7%}
+ .contact{padding:28px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Juste.dev</div>
 <nav>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
+<a class="logo" href="#">Juste<span>.</span></a>
+<button class="menu" id="menu" aria-label="Open navigation">☰</button>
+<div class="links" id="links">
+<a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+</div>
 </nav>
-</header>
 
-<section class="hero">
-<p>HELLO, WORLD! I'M</p>
-<h1>Juste <span>Loubadoum</span></h1>
-<h2>I'm into <span id="typing">Data Science</span></h2>
-<p>Engineering student passionate about Data Science, Artificial Intelligence and Software Development. I build solutions through code and data.</p>
-<a class="btn" href="#projects">Explore my work ↓</a>
-</section>
+<main>
+<div class="hero">
+<div class="glow"></div>
+<div class="hero-content">
+<div class="eyebrow">ENGINEERING STUDENT · DATA SCIENCE & BIG DATA</div>
+<h1>Hi, I'm <span>Juste Loubadoum.</span></h1>
+<div class="role">I build with <span id="typing">Data & AI</span><span>_</span></div>
+<p class="description">I am an engineering student at ENSA Kenitra, passionate about Artificial Intelligence, Data Science and Software Development. I turn ideas into practical digital solutions.</p>
+<div class="actions">
+<a class="btn primary" href="#projects">Explore my projects ↗</a>
+<a class="btn" href="#contact">Get in touch</a>
+</div>
+</div>
+</div>
 
 <section id="about" class="reveal">
-<h2>About Me</h2>
-<p>I'm an engineering student in Data Science and Big Data at ENSA Kenitra, Morocco. I enjoy solving problems, building applications and exploring the power of artificial intelligence.</p>
+<div class="section-tag">01 / ABOUT ME</div>
+<h2>Curious mind. Builder mindset.</h2>
+<p class="about-text">Currently studying Data Science and Big Data at ENSA Kenitra, Morocco. I enjoy programming, exploring data, developing applications and understanding how AI can solve real-world problems. My goal is to grow into an AI Engineer and contribute to meaningful technology projects.</p>
 </section>
 
 <section id="skills" class="reveal">
+<div class="section-tag">02 / WHAT I WORK WITH</div>
 <h2>Technical Skills</h2>
 <div class="grid">
-<div class="card"><h3>Programming</h3>Python · Java · C · C++ · R</div>
-<div class="card"><h3>Data Science & AI</h3>NumPy · Pandas · Machine Learning · Deep Learning</div>
-<div class="card"><h3>Web Development</h3>HTML · CSS · JavaScript · PHP</div>
-<div class="card"><h3>Databases</h3>SQL · Oracle · MySQL</div>
-<div class="card"><h3>Tools & Systems</h3>Linux · Git · GitHub</div>
+<div class="card"><div class="icon">⌨️</div><h3>Programming</h3><p>Programming languages and problem solving.</p><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C / C++</span><span class="tag">R</span></div></div>
+<div class="card"><div class="icon">🧠</div><h3>Data & AI</h3><p>Data processing, analysis and intelligent systems.</p><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span></div></div>
+<div class="card"><div class="icon">🌐</div><h3>Web Development</h3><p>Building websites and application interfaces.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span></div></div>
+<div class="card"><div class="icon">🗄️</div><h3>Databases</h3><p>Relational databases and data management.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Oracle</span><span class="tag">MySQL</span></div></div>
+<div class="card"><div class="icon">⚙️</div><h3>Tools & Systems</h3><p>Development environments and operating systems.</p><div class="tags"><span class="tag">Linux</span><span class="tag">Git</span><span class="tag">GitHub</span></div></div>
 </div>
 </section>
 
 <section id="projects" class="reveal">
-<h2>Featured Projects</h2>
+<div class="section-tag">03 / SELECTED WORK</div>
+<h2>Projects</h2>
 <div class="grid">
-<div class="card"><h3>ADAS – Pedestrian Orientation</h3><p>Computer vision project using YOLOv8 and deep learning for pedestrian detection and orientation classification.</p></div>
-<div class="card"><h3>Data Analysis</h3><p>Data exploration, processing and visualization using Python, Pandas and NumPy.</p></div>
-<div class="card"><h3>Web Applications</h3><p>Development of dynamic web applications using PHP, Python and databases.</p></div>
+<div class="card project">
+<div class="icon">🚘</div><h3>ADAS – Pedestrian Orientation</h3>
+<p>Computer vision project combining YOLOv8 tracking and a deep learning classifier to detect pedestrians and estimate their orientation.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">PyTorch</span><span class="tag">Computer Vision</span></div>
+<a href="https://github.com/" target="_blank">Add project repository ↗</a>
+</div>
+<div class="card project">
+<div class="icon">📊</div><h3>Data Analysis Projects</h3>
+<p>Exploring datasets, cleaning data, performing exploratory analysis and extracting insights with Python.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span></div>
+<a href="https://github.com/" target="_blank">Explore on GitHub ↗</a>
+</div>
+<div class="card project">
+<div class="icon">💻</div><h3>Web & Application Development</h3>
+<p>Academic and personal development work involving web technologies, databases and application logic.</p>
+<div class="tags"><span class="tag">PHP</span><span class="tag">Java</span><span class="tag">SQL</span></div>
+<a href="https://github.com/" target="_blank">Explore on GitHub ↗</a>
+</div>
 </div>
 </section>
 
 <section id="contact" class="reveal">
-<h2>Let's Connect</h2>
-<p>Interested in collaboration, internships or exciting projects? Feel free to contact me.</p>
-<a class="btn" href="mailto:loubadoumdjimrabejuste@gmail.com">Contact Me</a>
-<a class="btn" href="https://github.com/dashboard">GitHub</a>
-<a class="btn" href="https://www.linkedin.com/in/loubadoum-djimrabe-juste-204132294/">LinkedIn</a>
+<div class="contact">
+<div class="section-tag">04 / LET'S CONNECT</div>
+<h2>Have an idea? Let's talk.</h2>
+<p>Open to internships, collaborations, freelance opportunities and interesting technology projects.</p>
+<div class="actions">
+<a class="btn primary" href="mailto:loubadoumdjimrabejuste@gmail.com">Send me an email ↗</a>
+<a class="btn" href="https://github.com/dashboard" target="_blank">GitHub ↗</a>
+<a class="btn" href="https://www.linkedin.com/in/loubadoum-djimrabe-juste-204132294/" target="_blank">LinkedIn ↗</a>
+</div>
+</div>
 </section>
+</main>
 
-<footer>© 2026 Juste Loubadoum · Built with passion.</footer>
+<footer>
+<span>© 2026 Juste Loubadoum</span><span>Built with curiosity & code.</span>
+</footer>
 
 <script>
-const words=["Data Science","Artificial Intelligence","Machine Learning","Software Development"];
-let i=0,j=0,deleting=false;
-function type(){
- const el=document.getElementById("typing");
- el.textContent=words[i].substring(0,j);
- if(!deleting){j++;if(j>words[i].length){deleting=true;setTimeout(type,1000);return}}
- else{j--;if(j===0){deleting=false;i=(i+1)%words.length}}
- setTimeout(type,deleting?50:100);
-}
-type();
+const words=["Data & AI","Machine Learning","Software Development","Data Science"];
+let index=0;
+setInterval(()=>{index=(index+1)%words.length;document.getElementById("typing").textContent=words[index]},2200);
+
 const observer=new IntersectionObserver(entries=>{
- entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")});
-});
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}
+ });
+},{threshold:0.12});
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+const menu=document.getElementById("menu");
+const links=document.getElementById("links");
+menu.addEventListener("click",()=>links.classList.toggle("open"));
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
 </script>
 </body>
 </html>
